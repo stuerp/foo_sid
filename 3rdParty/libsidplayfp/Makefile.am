@@ -66,6 +66,7 @@ src/Event.h \
 src/EventCallback.h \
 src/EventScheduler.cpp \
 src/EventScheduler.h \
+src/oplemu.h \
 src/player.cpp \
 src/player.h \
 src/psiddrv.cpp \
@@ -91,6 +92,7 @@ src/c64/Banks/Bank.h \
 src/c64/c64cpu.h \
 src/c64/c64cia.h \
 src/c64/c64env.h \
+src/c64/c64opl.h \
 src/c64/c64sid.h \
 src/c64/c64vic.h \
 src/c64/c64.cpp \
@@ -102,6 +104,7 @@ src/c64/Banks/DisconnectedBusBank.h \
 src/c64/Banks/ExtraSidBank.h \
 src/c64/Banks/IOBank.h \
 src/c64/Banks/NullSid.h \
+src/c64/Banks/OplBank.h \
 src/c64/Banks/pla.h \
 src/c64/Banks/SidBank.h \
 src/c64/Banks/SystemRAMBank.h \
@@ -152,7 +155,9 @@ src/sidtune/SidTuneTools.h \
 src/sidtune/SmartPtr.h \
 src/utils/iniParser.cpp \
 src/utils/iniParser.h \
-src/utils/SidDatabase.cpp
+src/utils/SidDatabase.cpp \
+src/libs/emu8950/emu8950.c \
+src/libs/emu8950/emuadpcm.c
 
 src_libsidplayfp_la_LDFLAGS = -version-info $(LIBSIDPLAYVERSION) $(W32_LDFLAGS)
 
@@ -172,8 +177,8 @@ nodist_src_libsidplayfp_la_HEADERS = \
 src/sidplayfp/sidversion.h
 
 src_libsidplayfp_la_CPPFLAGS = \
-$(LIBGCRYPT_CFLAGS) \
-$(AM_CPPFLAGS)
+$(AM_CPPFLAGS) \
+$(LIBGCRYPT_CFLAGS)
 
 src_libsidplayfp_la_LIBADD = \
 src/builders/sidlite-builder/libsidplayfp-sidlite.la \
@@ -227,8 +232,8 @@ src/builders/residfp-builder/residfp-emu.cpp \
 src/builders/residfp-builder/residfp-emu.h
 
 src_builders_residfp_builder_libsidplayfp_residfp_la_CPPFLAGS = \
-$(RESIDFP_CFLAGS) \
-$(AM_CPPFLAGS)
+$(AM_CPPFLAGS) \
+$(RESIDFP_CFLAGS)
 
 src_builders_residfp_builder_libsidplayfp_residfp_la_LIBADD = \
 $(RESIDFP_LIBS)
@@ -254,7 +259,9 @@ if USBSID_SUPPORT
 if USBSID_DRIVER
   usbsid_src = \
 src/builders/usbsid-builder/driver/src/USBSID.cpp \
-src/builders/usbsid-builder/driver/src/USBSID.h
+src/builders/usbsid-builder/driver/src/USBSID.h \
+src/builders/usbsid-builder/driver/src/USBSID_Manager.cpp \
+src/builders/usbsid-builder/driver/src/USBSID_Manager.h
 endif
 
 src_builders_usbsid_builder_libsidplayfp_usbsid_ladir = $(includedir)/sidplayfp/builders
@@ -268,9 +275,9 @@ src/builders/usbsid-builder/usbsid-emu.h \
 $(usbsid_src)
 
 src_builders_usbsid_builder_libsidplayfp_usbsid_la_CPPFLAGS = \
+$(AM_CPPFLAGS) \
 $(USBSID_CFLAGS) \
-$(PTHREAD_CFLAGS) \
-$(AM_CPPFLAGS)
+$(PTHREAD_CFLAGS)
 
 src_builders_usbsid_builder_libsidplayfp_usbsid_la_LIBADD = \
 $(USBSID_LIBS) \
@@ -301,10 +308,10 @@ src/builders/exsid-builder/exsid-emu.h \
 $(exsid_src)
 
 src_builders_exsid_builder_libsidplayfp_exsid_la_CPPFLAGS = \
+$(AM_CPPFLAGS) \
 $(EXSID_CFLAGS) \
 $(FTDI_CFLAGS) \
-$(PTHREAD_CFLAGS) \
-$(AM_CPPFLAGS)
+$(PTHREAD_CFLAGS)
 
 src_builders_exsid_builder_libsidplayfp_exsid_la_LIBADD = \
 $(EXSID_LIBS) \

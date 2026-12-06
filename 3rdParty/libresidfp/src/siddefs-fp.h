@@ -39,12 +39,14 @@
 #if __cplusplus >= 201703L
 #  define LIKELY    [[ likely ]]
 #  define UNLIKELY  [[ unlikely ]]
+#  define MAYBE_UNUSED [[ maybe_unused ]]
 #  ifndef HAVE_CXX17
 #    define HAVE_CXX17
 #  endif
 #else
 #  define LIKELY
 #  define UNLIKELY
+#  define MAYBE_UNUSED
 #endif
 
 #if __cplusplus >= 201402L
@@ -52,8 +54,6 @@
 #  ifndef HAVE_CXX14
 #    define HAVE_CXX14
 #  endif
-#else
-#  define MAYBE_UNUSED
 #endif
 
 #if __cplusplus >= 201103L

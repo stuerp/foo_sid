@@ -1,5 +1,14 @@
+3.2.0 2026-12-06
+* Add support for SID version 5 (#277, #282)
+* Support new residfp caps and noise level tunables (#274, #278)
+* sidlite: corrected ring modulation (#279)
+* performance optimizations (#285, #288)
+
+
+
 3.1.2 2026-10-25
 * Fixed possible out-of-bounds read (#280) - CVE-2026-111148
+
 
 
 3.1.1 2026-08-30

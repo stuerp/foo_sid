@@ -1,5 +1,5 @@
 
-/** $VER: foo_sid.cpp (2026.08.11) **/
+/** $VER: foo_sid.cpp (2026.12.06) **/
 
 #include <pch.h>
 
@@ -132,14 +132,15 @@ static cfg_int CfgDCBRes            (CfgDCBResGUID,             CfgDCBResDefault
 class InitQuitHandler : public initquit
 {
 public:
-    InitQuitHandler() noexcept { };
+    InitQuitHandler() = default;
 
     InitQuitHandler(const InitQuitHandler &) = delete;
     InitQuitHandler(const InitQuitHandler &&) = delete;
+
     InitQuitHandler& operator=(const InitQuitHandler &) = delete;
     InitQuitHandler& operator=(InitQuitHandler &&) = delete;
 
-    virtual ~InitQuitHandler() noexcept { };
+    virtual ~InitQuitHandler() = default;
 
     void on_init() override
     {
@@ -435,7 +436,7 @@ static std::string StilTrimEntry(const char * stilValuePtr) noexcept
     return stilValueStr.c_str();
 }
 
-static std::string StilGetAbsEntry(const char* absPath, uint32_t subSongIndex, STIL::STILField field) noexcept
+static std::string StilGetAbsEntry(const char * absPath, uint32_t subSongIndex, STIL::STILField field) noexcept
 {
     return StilTrimEntry(_STIL.getAbsEntry(absPath, (int) subSongIndex, field));
 }
@@ -462,14 +463,15 @@ static critical_section _ReSIDfpLock;
 class InputHandler : public input_stubs
 {
 public:
-    InputHandler() noexcept : _SampleRate(), _StereoSeparation(), _Length(), _Position(), _FadeLength(), _IsEOF(false), _IsDynamicInfoSet(false) { }
+    InputHandler() noexcept = default;
 
     InputHandler(const InputHandler&) = delete;
     InputHandler(const InputHandler&&) = delete;
-    InputHandler& operator=(const InputHandler&) = delete;
-    InputHandler& operator=(InputHandler&&) = delete;
 
-    virtual ~InputHandler() { };
+    InputHandler & operator=(const InputHandler&) = delete;
+    InputHandler & operator=(InputHandler&&) = delete;
+
+    virtual ~InputHandler() = default;
 
     #pragma region input_impl
 
@@ -609,38 +611,38 @@ public:
             {
                 const uint32_t subSongNo = subSongIndex + 1;
 
-                // get values from TuneInfo
-                std::string sidTrackNo;
-                std::string sidTitle;
-                std::string sidArtist;
-                std::string sidCopyright;
-                std::string sidDate;
+                // Get values from TuneInfo
+                std::string SIDTrackNo;
+                std::string SIDTitle;
+                std::string SIDArtist;
+                std::string SIDCopyright;
+                std::string SIDDate;
 
                 if (TuneInfo->songs() > 1)
-                    sidTrackNo += std::to_string(subSongNo);
+                    SIDTrackNo += std::to_string(subSongNo);
 
                 if (InfoCount >= 1 && TuneInfo->infoString(0) && TuneInfo->infoString(0)[0])
-                    sidTitle = TuneInfo->infoString(0);
+                    SIDTitle = TuneInfo->infoString(0);
 
                 if (InfoCount >= 2 && TuneInfo->infoString(1) && TuneInfo->infoString(1)[0])
-                    sidArtist = TuneInfo->infoString(1);
+                    SIDArtist = TuneInfo->infoString(1);
 
                 if (InfoCount >= 3 && TuneInfo->infoString(2) && TuneInfo->infoString(2)[0])
-                    sidCopyright = TuneInfo->infoString(2);
+                    SIDCopyright = TuneInfo->infoString(2);
 
-                std::string tempSidDate = std::string(TuneInfo->infoString(2), 0, 4);
+                std::string TempSIDDate = std::string(TuneInfo->infoString(2), 0, 4);
 
-                if ((tempSidDate.length() == 4) && (::strtol(tempSidDate.c_str(), nullptr, 10) > 0))
-                    sidDate = tempSidDate;
+                if ((TempSIDDate.length() == 4) && (::strtol(TempSIDDate.c_str(), nullptr, 10) > 0))
+                    SIDDate = TempSIDDate;
 
-                // get values from STIL
-                std::string stilName;
-                std::string stilTitle;
-                std::string stilArtist;
-                std::string stilGenre;
-                std::string stilSongComment;
-                std::string stilFileComment;
-                std::string stilGlobalComment;
+                // Get values from STIL
+                std::string STILName;
+                std::string STILTitle;
+                std::string STILArtist;
+                std::string STILGenre;
+                std::string STILSongComment;
+                std::string STILFileComment;
+                std::string STILGlobalComment;
 
                 {
                     insync(_STILLock);
@@ -657,118 +659,123 @@ public:
                     {
                         std::string FilePath = NativePath.c_str();
 
-                        // Determine the genre of the file.
+                        // Warning: FilePath is case-sensitive. E.g. use "/MUSICIANS" instead of "/Musicians"
+                        STILName          = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::name);
+                        STILTitle         = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::title);
+                        STILArtist        = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::artist);
+                        STILSongComment   = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::comment);
+                        STILFileComment   = StilGetAbsEntry(FilePath.c_str(), 0,         STIL::comment);
+                        STILGlobalComment = StilGetAbsGlobalComment(FilePath.c_str());
+
+                        // Try to determine the genre from the file path.
                         {
-                            std::string Genre = FilePath.c_str();
-
-                            FilePath += std::string(TuneInfo->dataFileName());
-
-                            size_t Index = Genre.find(_STILRoot.c_str());
-
-                            if (std::string::npos != Index)
+                            const auto ToUpper = [](std::string value) -> std::string
                             {
-                                Genre.replace(Index, _STILRoot.length() + 1, "");
+                                std::transform(value.begin(), value.end(), value.begin(), [](unsigned char ch) { return (char) std::toupper(ch); });
 
-                                Index = Genre.find('\\');
+                                return value;
+                            };
 
-                                if (std::string::npos != Index)
+                            std::string Genre = FilePath.c_str();
+                            std::string Root = _STILRoot.c_str();
+
+                            // Remove trailing separators from Root.
+                            while (!Root.empty() && (Root.back() == '\\' || Root.back() == '/'))
+                                Root.pop_back();
+
+                            // Compare the root case-insensitively.
+                            if (Genre.length() > Root.length() && ToUpper(Genre.substr(0, Root.length())) == ToUpper(Root) && (Genre[Root.length()] == '\\' || Genre[Root.length()] == '/'))
+                            {
+                                const size_t GenreStart = Root.length() + 1;
+                                const size_t GenreEnd = Genre.find_first_of("\\/", GenreStart);
+
+                                if (GenreEnd != std::string::npos && (GenreEnd > GenreStart))
                                 {
-                                        stilGenre = Genre.substr(0, Index);
+                                    Genre = ToUpper(Genre.substr(GenreStart, GenreEnd - GenreStart));
 
-                                    if (stilGenre.compare("DEMOS") == 0)
-                                        stilGenre = "Demos";
+                                    if (Genre == "DEMOS")
+                                        STILGenre = "Demos";
+                                    else
+                                    if (Genre == "GAMES")
+                                        STILGenre = "Games";
+                                    else
+                                    if (Genre == "MUSICIANS")
+                                        STILGenre = "Musicians";
+                                    else
+                                        STILGenre = Genre;
 
-                                    if (stilGenre.compare("GAMES") == 0)
-                                        stilGenre = "Games";
-
-                                    if (stilGenre.compare("MUSICIANS") == 0)
-                                        stilGenre = "Musicians";
-
-                                    stilGenre = "C64 HVSC " + stilGenre;
+                                    STILGenre = "C64 HVSC " + STILGenre;
                                 }
                             }
                         }
-
-                        stilName          = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::name);
-                        stilTitle         = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::title);
-                        stilArtist        = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::artist);
-                        stilSongComment   = StilGetAbsEntry(FilePath.c_str(), subSongNo, STIL::comment);
-                        stilFileComment   = StilGetAbsEntry(FilePath.c_str(), 0,               STIL::comment);
-                        stilGlobalComment = StilGetAbsGlobalComment(FilePath.c_str());
                     }
                 }
 
-                std::string fooTrackNo(sidTrackNo);
-                std::string fooTitle(sidTitle);
-                std::string fooAlbum(sidTitle);
-                std::string fooArtist(sidArtist);
-                std::string fooCopyright(sidCopyright);
-                std::string fooDate(sidDate);
+                std::string Title(SIDTitle);
 
-                std::string fooOrgTitle(stilTitle);
-                std::string fooOrgArtist(stilArtist);
-                std::string fooSongComment(stilSongComment);
-                std::string fooFileComment(stilFileComment);
-                std::string fooGlobalComment(stilGlobalComment);
-
-                if (!stilName.empty())
-                    fooTitle = stilName;
+                if (!STILName.empty())
+                    Title = STILName;
                 else
                 if (TuneInfo->songs() > 1)
-                    fooTitle += " (song " + sidTrackNo + ")";
+                    Title += " (song " + SIDTrackNo + ")";
 
-                if (!fooTrackNo.empty())
-                    fileInfo.meta_add("tracknumber", pfc::stringcvt::string_utf8_from_ansi(fooTrackNo.c_str()));
+                if (!SIDTrackNo.empty())
+                    fileInfo.meta_add("tracknumber", pfc::stringcvt::string_utf8_from_ansi(SIDTrackNo.c_str()));
 
-                if (!fooTitle.empty())
-                    fileInfo.meta_add("title", pfc::stringcvt::string_utf8_from_ansi(fooTitle.c_str()));
+                if (!Title.empty())
+                    fileInfo.meta_add("title", pfc::stringcvt::string_utf8_from_ansi(Title.c_str()));
 
-                if (!fooAlbum.empty())
-                    fileInfo.meta_add("album", pfc::stringcvt::string_utf8_from_ansi(fooAlbum.c_str()));
+                if (!SIDTitle.empty())
+                    fileInfo.meta_add("album", pfc::stringcvt::string_utf8_from_ansi(SIDTitle.c_str()));
 
-                if (!fooCopyright.empty())
-                    fileInfo.meta_add("copyright", pfc::stringcvt::string_utf8_from_ansi(fooCopyright.c_str()));
+                if (!SIDCopyright.empty())
+                    fileInfo.meta_add("copyright", pfc::stringcvt::string_utf8_from_ansi(SIDCopyright.c_str()));
 
-                if (!fooDate.empty())
-                    fileInfo.meta_add("date", pfc::stringcvt::string_utf8_from_ansi(fooDate.c_str()));
+                if (!SIDDate.empty())
+                    fileInfo.meta_add("date", pfc::stringcvt::string_utf8_from_ansi(SIDDate.c_str()));
+
+                if (!STILGenre.empty())
+                    fileInfo.meta_add("genre", pfc::stringcvt::string_utf8_from_ansi(STILGenre.c_str()));
 
                 // Split artists in multiple artists tags
-                if (!fooArtist.empty())
+                if (!SIDArtist.empty())
                 {
-                    std::vector<std::string> artistList = StilSplitString(fooArtist.c_str(), "( *& *)|( *, *)");
-                    std::vector<std::string> aliasList = StilGetMatchGroups(artistList[0].c_str(), "(.*?) *(?:<\\?>|\\(.*?\\))");
+                    std::vector<std::string> Artists = StilSplitString(SIDArtist.c_str(), "( *& *)|( *, *)");
 
-                    // add all listed artists
-                    for (std::vector<std::string>::iterator artist = artistList.begin(); artist != artistList.end(); ++artist)
+                    // Add all listed artists
+                    for (std::vector<std::string>::iterator Artist = Artists.begin(); Artist != Artists.end(); ++Artist)
                     {
-                        std::string tempSingleArtist((*artist).c_str());
-                        fileInfo.meta_add("artist", pfc::stringcvt::string_utf8_from_ansi(tempSingleArtist.c_str()));
+                        std::string s((*Artist).c_str());
+
+                        fileInfo.meta_add("artist", pfc::stringcvt::string_utf8_from_ansi(s.c_str()));
                     }
 
-                    // add album artist
-                    std::string tempAlbumArtist(artistList[0]);
+                    // Add album artist
+                    std::vector<std::string> Aliases = StilGetMatchGroups(Artists[0].c_str(), "(.*?) *(?:<\\?>|\\(.*?\\))");
 
-                    if (!aliasList.empty())
-                        tempAlbumArtist = aliasList[0];
+                    std::string AlbumArtist(Artists[0]);
 
-                    fileInfo.meta_add("album artist", pfc::stringcvt::string_utf8_from_ansi(tempAlbumArtist.c_str()));
+                    if (!Aliases.empty())
+                        AlbumArtist = Aliases[0];
+
+                    fileInfo.meta_add("album artist", pfc::stringcvt::string_utf8_from_ansi(AlbumArtist.c_str()));
                 }
 
                 // NB: foobar Selection properties only show 1000 chars in main window
-                if (!fooSongComment.empty())
-                    fileInfo.meta_add("stil_song_comment", pfc::stringcvt::string_utf8_from_ansi(fooSongComment.c_str()));
+                if (!STILSongComment.empty())
+                    fileInfo.meta_add("stil_song_comment", pfc::stringcvt::string_utf8_from_ansi(STILSongComment.c_str()));
 
-                if (!fooFileComment.empty())
-                    fileInfo.meta_add("stil_file_comment", pfc::stringcvt::string_utf8_from_ansi(fooFileComment.c_str()));
+                if (!STILFileComment.empty())
+                    fileInfo.meta_add("stil_file_comment", pfc::stringcvt::string_utf8_from_ansi(STILFileComment.c_str()));
 
-                if (!stilGlobalComment.empty())
-                    fileInfo.meta_add("stil_global_comment", pfc::stringcvt::string_utf8_from_ansi(stilGlobalComment.c_str()));
+                if (!STILGlobalComment.empty())
+                    fileInfo.meta_add("stil_global_comment", pfc::stringcvt::string_utf8_from_ansi(STILGlobalComment.c_str()));
 
-                if (!fooOrgArtist.empty())
-                    fileInfo.meta_add("stil_original_artist", pfc::stringcvt::string_utf8_from_ansi(fooOrgArtist.c_str()));
+                if (!STILArtist.empty())
+                    fileInfo.meta_add("stil_original_artist", pfc::stringcvt::string_utf8_from_ansi(STILArtist.c_str()));
 
-                if (!fooOrgTitle.empty())
-                    fileInfo.meta_add("stil_original_title", pfc::stringcvt::string_utf8_from_ansi(fooOrgTitle.c_str()));
+                if (!STILTitle.empty())
+                    fileInfo.meta_add("stil_original_title", pfc::stringcvt::string_utf8_from_ansi(STILTitle.c_str()));
             }
 
             for (uint32_t i = 3; i < InfoCount; ++i)
@@ -1145,15 +1152,15 @@ public:
     #pragma endregion
 
 private:
-    uint32_t _SampleRate;
-    int _StereoSeparation;
+    uint32_t _SampleRate    = 0;
+    int _StereoSeparation   = 0;
 
-    uint32_t _Length;       // In samples
-    uint32_t _Position;     // In samples
-    uint32_t _FadeLength;   // In samples
+    uint32_t _Length        = 0; // In samples
+    uint32_t _Position      = 0; // In samples
+    uint32_t _FadeLength    = 0; // In samples
 
-    bool _IsEOF;
-    bool _IsDynamicInfoSet;
+    bool _IsEOF             = false;
+    bool _IsDynamicInfoSet  = false;
 
     std::unique_ptr<sid_tune_t> _Tune;
     std::unique_ptr<sidplayfp> _Engine;
@@ -1182,10 +1189,11 @@ public:
 
     preferences_t(const preferences_t &) = delete;
     preferences_t(const preferences_t &&) = delete;
-    preferences_t& operator=(const preferences_t &) = delete;
-    preferences_t& operator=(preferences_t &&) = delete;
 
-    virtual ~preferences_t() noexcept { };
+    preferences_t & operator=(const preferences_t &) = delete;
+    preferences_t & operator=(preferences_t &&) = delete;
+
+    virtual ~preferences_t() noexcept = default;
 
     // Note that we don't bother doing anything regarding destruction of our class.
     // The host ensures that our dialog is destroyed first, then the last reference to our preferences_page_instance object is released, causing our object to be deleted.
@@ -1811,14 +1819,15 @@ void preferences_t::UpdateDatabaseStatusText() const noexcept
 class PreferencePage : public preferences_page_impl<preferences_t>
 {
 public:
-    PreferencePage() noexcept { };
+    PreferencePage() noexcept = default;
 
     PreferencePage(const PreferencePage &) = delete;
     PreferencePage(const PreferencePage &&) = delete;
-    PreferencePage& operator=(const PreferencePage &) = delete;
-    PreferencePage& operator=(PreferencePage &&) = delete;
 
-    virtual ~PreferencePage() noexcept { }
+    PreferencePage & operator=(const PreferencePage &) = delete;
+    PreferencePage & operator=(PreferencePage &&) = delete;
+
+    virtual ~PreferencePage() noexcept = default;
 
     const char * get_name() noexcept override
     {

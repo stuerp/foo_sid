@@ -52,8 +52,9 @@
     <ClInclude Include="src\Integrator.h" />
     <ClInclude Include="src\Integrator6581.h" />
     <ClInclude Include="src\Integrator8580.h" />
+    <ClInclude Include="src\Limiter.h" />
+    <ClInclude Include="src\Noise.h" />
     <ClInclude Include="src\OpAmp.h" />
-    <ClInclude Include="src\resample\Limiter.h" />
     <ClInclude Include="src\resample\PassThrough.h" />
     <ClInclude Include="src\resample\Resampler.h" />
     <ClInclude Include="src\resample\SincResampler.h" />
@@ -84,7 +85,6 @@
     <ClCompile Include="src\Integrator8580.cpp" />
     <ClCompile Include="src\OpAmp.cpp" />
     <ClCompile Include="src\resample\SincResampler.cpp" />
-    <ClCompile Include="src\resample\test.cpp" />
     <ClCompile Include="src\residfp\residfp.cpp" />
     <ClCompile Include="src\SID.cpp" />
     <ClCompile Include="src\Spline.cpp" />

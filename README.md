@@ -110,9 +110,11 @@ To create the component first build the x86 configuration and next the x64 confi
 
 ## Change Log
 
-v2.1.1.0, 2026-10-25
+v2.1.2.0, 2026-12-06
 
-- New: Upgraded libsidplayfp to 3.1.2.
+- New: Upgraded libsidplayfp to 3.2.0.
+- New: Upgraded libresidfp to 1.3.0.
+- Fixed: Retrieving info from STIL.
 
 You can read the full history [here](docs/History.md) and [here](History.h).
 

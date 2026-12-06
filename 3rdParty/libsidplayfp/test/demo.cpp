@@ -127,6 +127,7 @@ int main(int argc, char* argv[])
     SidConfig cfg;
     cfg.frequency = SAMPLERATE;
     cfg.samplingMethod = SidConfig::INTERPOLATE;
+    cfg.forceOpl = true;
     cfg.sidEmulation = rs.get();
     if (!m_engine.config(cfg))
     {
@@ -165,8 +166,8 @@ int main(int argc, char* argv[])
     // Prepare the buffer
     std::vector<short> buffer(bufSize);
 
-    // Play for ~5 seconds
-    for (int i=0; i<1000; i++)
+    // Play for ~30 seconds
+    for (int i=0; i<6000; i++)
     {
         // Run the emulation
         int res = m_engine.play(CYCLES);
