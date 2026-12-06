@@ -87,6 +87,11 @@
     <ClInclude Include="src\builders\sidlite-builder\sidlite\filt_tables.h" />
     <ClInclude Include="src\builders\sidlite-builder\sidlite\Filter.h" />
     <ClInclude Include="src\builders\sidlite-builder\sidlite\sl_defs.h" />
+    <ClInclude Include="src\libs\emu8950\emuadpcm.h" />
+    <ClInclude Include="src\libs\emu8950\emu8950.h" />
+    <ClInclude Include="src\c64\c64opl.h" />
+    <ClInclude Include="src\c64\Banks\OplBank.h" />
+    <ClInclude Include="src\oplemu.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\sidtune\p00.cpp" />
@@ -128,6 +133,8 @@
     <ClCompile Include="src\builders\sidlite-builder\sidlite-emu.cpp" />
     <ClCompile Include="src\builders\sidlite-builder\sidlite\ADSR.cpp" />
     <ClCompile Include="src\builders\sidlite-builder\sidlite\Filter.cpp" />
+    <ClCompile Include="src\libs\emu8950\emuadpcm.c" />
+    <ClCompile Include="src\libs\emu8950\emu8950.c" />
   </ItemGroup>
   <ItemGroup>
     <None Include="src\poweron.bin" />

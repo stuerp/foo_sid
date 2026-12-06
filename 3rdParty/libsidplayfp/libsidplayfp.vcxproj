@@ -328,7 +328,8 @@
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalOptions>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalOptions>
+      <AdditionalOptions>
+      </AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -354,7 +355,8 @@
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalOptions>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalOptions>
+      <AdditionalOptions>
+      </AdditionalOptions>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
@@ -387,6 +389,7 @@
     <ClInclude Include="src\c64\Banks\ExtraSidBank.h" />
     <ClInclude Include="src\c64\Banks\IOBank.h" />
     <ClInclude Include="src\c64\Banks\NullSid.h" />
+    <ClInclude Include="src\c64\Banks\OplBank.h" />
     <ClInclude Include="src\c64\Banks\pla.h" />
     <ClInclude Include="src\c64\Banks\SidBank.h" />
     <ClInclude Include="src\c64\Banks\SystemRAMBank.h" />
@@ -396,6 +399,7 @@
     <ClInclude Include="src\c64\c64cia.h" />
     <ClInclude Include="src\c64\c64cpu.h" />
     <ClInclude Include="src\c64\c64env.h" />
+    <ClInclude Include="src\c64\c64opl.h" />
     <ClInclude Include="src\c64\c64sid.h" />
     <ClInclude Include="src\c64\c64vic.h" />
     <ClInclude Include="src\c64\CIA\interrupt.h" />
@@ -415,9 +419,12 @@
     <ClInclude Include="src\Event.h" />
     <ClInclude Include="src\EventCallback.h" />
     <ClInclude Include="src\EventScheduler.h" />
+    <ClInclude Include="src\libs\emu8950\emu8950.h" />
+    <ClInclude Include="src\libs\emu8950\emuadpcm.h" />
     <ClInclude Include="src\libs\hashlib\config.hpp" />
     <ClInclude Include="src\libs\hashlib\core.hpp" />
     <ClInclude Include="src\libs\hashlib\md5.hpp" />
+    <ClInclude Include="src\oplemu.h" />
     <ClInclude Include="src\player.h" />
     <ClInclude Include="src\properties.h" />
     <ClInclude Include="src\psiddrv.h" />
@@ -475,6 +482,8 @@
     <ClCompile Include="src\c64\mmu.cpp" />
     <ClCompile Include="src\c64\VIC_II\mos656x.cpp" />
     <ClCompile Include="src\EventScheduler.cpp" />
+    <ClCompile Include="src\libs\emu8950\emu8950.c" />
+    <ClCompile Include="src\libs\emu8950\emuadpcm.c" />
     <ClCompile Include="src\player.cpp" />
     <ClCompile Include="src\psiddrv.cpp" />
     <ClCompile Include="src\reloc65.cpp" />
