@@ -1,6 +1,16 @@
 
 # foo_sid History
 
+v2.1.2.0, 2026-12-06
+
+- New: Upgraded libsidplayfp to 3.2.0.
+- New: Upgraded libresidfp to 1.3.0.
+- Fixed: Retrieving info from STIL.
+
+v2.1.1.0, 2026-10-25
+
+- New: Upgraded libsidplayfp to 3.1.2.
+
 v2.1.0.0, 2026-08-11
 
 - New: ARM64EC version.

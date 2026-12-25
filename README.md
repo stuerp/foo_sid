@@ -73,7 +73,7 @@ The code builds out-of-the box with Visual Studio.
 To build the code:
 
 - [Microsoft Visual Studio 2026 Community Edition](https://visualstudio.microsoft.com/downloads/) or later
-- [foobar2000 SDK](https://www.foobar2000.org/SDK) 2025-03-07
+- [foobar2000 SDK](https://www.foobar2000.org/SDK) 2026-09-03
 
 The following libraries are included:
 
@@ -110,11 +110,10 @@ To create the component first build the x86 configuration and next the x64 confi
 
 ## Change Log
 
-v2.1.2.0, 2026-12-06
+v2.1.3.0, 2026-12-25
 
 - New: Upgraded libsidplayfp to 3.2.0.
-- New: Upgraded libresidfp to 1.3.0.
-- Fixed: Retrieving info from STIL.
+- New: Upgraded libresidfp to 1.3.1.
 
 You can read the full history [here](docs/History.md) and [here](History.h).
 

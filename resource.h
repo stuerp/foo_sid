@@ -1,5 +1,5 @@
 
-/** $VER: Resource.h (2026.12.06) P. Stuer **/
+/** $VER: Resource.h (2026.12.25) P. Stuer **/
 
 #pragma once
 
@@ -8,12 +8,12 @@
 
 #define NUM_FILE_MAJOR          2
 #define NUM_FILE_MINOR          1
-#define NUM_FILE_PATCH          2
+#define NUM_FILE_PATCH          3
 #define NUM_FILE_PRERELEASE     0
 
 #define NUM_PRODUCT_MAJOR       2
 #define NUM_PRODUCT_MINOR       1
-#define NUM_PRODUCT_PATCH       2
+#define NUM_PRODUCT_PATCH       3
 #define NUM_PRODUCT_PRERELEASE  0
 
 #define STR_RELEASE_TAG         ""
@@ -59,7 +59,7 @@
 #define IDC_SLIDER_SSEP         1002
 #define IDC_TEXT_SSEP           1003
 
-#define IDC_LOOP_FOREVER            1010
+#define IDC_LOOP_FOREVER        1010
 #define IDC_DLENGTH             1011
 #define IDC_FADE                1012
 
