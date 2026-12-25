@@ -181,7 +181,7 @@ private:
     }
 
     /// scale and limit output
-    inline int16_t getOutput()
+    inline int16_t getOutput() const
     {
         const int32_t out = (scaleFactor * resampler->output()) / 2;
         return Limiter::softClip(out + m_noise.output());
